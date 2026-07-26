@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrición Desde Cero — Instituto Educativo Freya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment:#F7F1E2;
+    --parchment-deep:#EFE5CC;
+    --ink:#2A2118;
+    --ink-soft:#5A4E3F;
+    --royal:#4E1B5C;
+    --royal-deep:#31103A;
+    --gold:#B98A22;
+    --gold-bright:#E3B93D;
+    --sage:#5F6E42;
+    --sage-light:#E7EAD9;
+    --card:#FFFDF7;
+    --line:rgba(42,33,24,0.14);
+    --shadow: 0 18px 40px -20px rgba(49,16,58,0.35);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(42,33,24,0.05) 1px, transparent 0);
+    background-size:22px 22px;
+    pointer-events:none;
+    z-index:0;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    margin:0;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+  section{position:relative; z-index:1;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,241,226,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 32px;
+    max-width:1120px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand img{width:40px; height:40px; object-fit:contain;}
+  .brand-text{font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; line-height:1.3; color:var(--ink-soft);}
+  .brand-text strong{display:block; color:var(--royal); font-size:0.78rem;}
+  nav.links{display:flex; gap:28px; font-size:0.86rem;}
+  nav.links a{text-decoration:none; color:var(--ink-soft); border-bottom:1px solid transparent; padding-bottom:2px; transition:border-color .2s, color .2s;}
+  nav.links a:hover{color:var(--royal); border-color:var(--gold);}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Inter',sans-serif; font-weight:600; font-size:0.86rem;
+    padding:11px 22px; border-radius:var(--radius); cursor:pointer;
+    text-decoration:none; border:1px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-royal{background:var(--royal); color:#fff; box-shadow:var(--shadow);}
+  .btn-royal:hover{background:var(--royal-deep);}
+  .btn-ghost{background:transparent; color:var(--royal); border-color:var(--royal);}
+  .btn-ghost:hover{background:var(--royal); color:#fff;}
+  .btn-sage{background:var(--sage); color:#fff;}
+  .nav-cta{display:none;}
+  @media(min-width:720px){.nav-cta{display:inline-flex;}}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:76px 0 60px;}
+  .hero-grid{display:grid; grid-template-columns:1fr; gap:52px; align-items:center;}
+  @media(min-width:920px){.hero-grid{grid-template-columns:1.1fr 0.9fr;}}
+  .hero .eyebrow{color:var(--gold); margin-bottom:18px; display:inline-block; border-bottom:1px solid var(--gold); padding-bottom:6px;}
+  .hero h1{font-size:clamp(2.4rem, 5vw, 3.6rem); font-weight:600; line-height:1.05;}
+  .hero h1 em{font-style:italic; color:var(--royal); font-weight:500;}
+  .hero p.lead{margin-top:22px; font-size:1.08rem; color:var(--ink-soft); max-width:46ch;}
+  .hero-ctas{display:flex; flex-wrap:wrap; gap:14px; margin-top:32px;}
+  .hero-meta{display:flex; gap:26px; margin-top:38px; flex-wrap:wrap;}
+  .hero-meta div{font-family:'IBM Plex Mono',monospace;}
+  .hero-meta .num{font-size:1.5rem; color:var(--royal); font-weight:600;}
+  .hero-meta .lbl{font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft);}
+
+  /* Seal / medallion */
+  .seal-stage{display:flex; align-items:center; justify-content:center; position:relative;}
+  .seal{
+    width:min(340px, 80vw); aspect-ratio:1/1; border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #fffdf9 0%, var(--parchment-deep) 60%, var(--parchment-deep) 100%);
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    box-shadow:0 30px 60px -25px rgba(49,16,58,0.4), inset 0 0 0 10px #fff, inset 0 0 0 11px var(--line);
+  }
+  .seal img{width:58%; height:58%; object-fit:contain; filter:drop-shadow(0 6px 10px rgba(49,16,58,0.18));}
+  .seal svg.ring{position:absolute; inset:0; width:100%; height:100%; animation:spin 34s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion: reduce){.seal svg.ring{animation:none;}}
+  .seal-ring-text{font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:3px; fill:var(--royal);}
+
+  /* ---------- PROBLEM ---------- */
+  .problem{padding:64px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--card);}
+  .problem-grid{display:grid; grid-template-columns:1fr; gap:36px;}
+  @media(min-width:860px){.problem-grid{grid-template-columns:0.9fr 1.1fr;}}
+  .problem h2{font-size:clamp(1.7rem,3vw,2.3rem); font-weight:600; line-height:1.15;}
+  .voices{display:flex; flex-direction:column; gap:14px;}
+  .voice{
+    background:var(--parchment); border:1px solid var(--line); border-left:3px solid var(--gold);
+    padding:16px 20px; font-size:0.95rem; color:var(--ink-soft); font-style:italic;
+  }
+  .problem-resolve{margin-top:26px; font-size:1.02rem;}
+  .problem-resolve strong{color:var(--royal); font-style:normal;}
+
+  /* ---------- CURRICULUM (sage / content zone) ---------- */
+  .curriculum{padding:80px 0; background:var(--sage-light);}
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head .eyebrow{color:var(--sage);}
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem); font-weight:600; margin-top:14px;}
+  .path{position:relative; margin-left:6px;}
+  .path::before{
+    content:""; position:absolute; left:27px; top:10px; bottom:10px; width:1px;
+    background:repeating-linear-gradient(to bottom, var(--sage) 0 6px, transparent 6px 12px);
+  }
+  .path-item{display:grid; grid-template-columns:56px 1fr; gap:24px; padding:26px 0; position:relative;}
+  .path-item:not(:last-child){border-bottom:1px solid rgba(95,110,66,0.18);}
+  .path-num{
+    width:56px; height:56px; border-radius:50%; background:var(--card); border:1px solid var(--sage);
+    display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace;
+    font-size:1.05rem; color:var(--sage); font-weight:600; z-index:1; flex-shrink:0;
+  }
+  .path-item h3{font-size:1.2rem; font-weight:600; margin-bottom:8px;}
+  .path-item p{margin:0; color:var(--ink-soft); font-size:0.97rem; max-width:64ch;}
+
+  /* ---------- QUIENES (para quién) ---------- */
+  .who{padding:72px 0;}
+  .who-grid{display:grid; grid-template-columns:1fr; gap:26px;}
+  @media(min-width:820px){.who-grid{grid-template-columns:repeat(3,1fr);}}
+  .who-card{background:var(--card); border:1px solid var(--line); padding:28px 26px; border-radius:var(--radius);}
+  .who-card .tag{font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); }
+  .who-card h3{font-size:1.15rem; margin:12px 0 10px; font-weight:600;}
+  .who-card p{color:var(--ink-soft); font-size:0.94rem; margin:0;}
+
+  /* ---------- EXPERIENCIA FINAL ---------- */
+  .experience{padding:80px 0; background:var(--royal); color:#F3E9D8; position:relative; overflow:hidden;}
+  .experience::before{
+    content:""; position:absolute; right:-120px; top:-120px; width:360px; height:360px; border-radius:50%;
+    border:1px solid rgba(227,185,61,0.3);
+  }
+  .experience::after{
+    content:""; position:absolute; right:-60px; top:-60px; width:240px; height:240px; border-radius:50%;
+    border:1px solid rgba(227,185,61,0.22);
+  }
+  .experience .eyebrow{color:var(--gold-bright);}
+  .experience h2{color:#fff; font-size:clamp(1.8rem,3.2vw,2.5rem); font-weight:600; margin-top:14px; max-width:18ch;}
+  .experience p.lead{color:#E7D9EF; max-width:52ch; margin-top:18px; font-size:1.02rem;}
+  .steps{display:grid; grid-template-columns:1fr; gap:20px; margin-top:44px;}
+  @media(min-width:760px){.steps{grid-template-columns:1fr auto 1fr;}}
+  .step-card{background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); padding:26px; border-radius:var(--radius);}
+  .step-card .eyebrow{color:var(--gold-bright);}
+  .step-card h3{color:#fff; font-size:1.15rem; margin:10px 0 8px;}
+  .step-card p{color:#E7D9EF; font-size:0.92rem; margin:0;}
+  .step-arrow{display:none; align-items:center; justify-content:center; color:var(--gold-bright); font-size:1.4rem;}
+  @media(min-width:760px){.step-arrow{display:flex;}}
+
+  /* ---------- CERTIFICACIÓN (seals) ---------- */
+  .certs{padding:80px 0;}
+  .certs-grid{display:grid; grid-template-columns:1fr; gap:22px;}
+  @media(min-width:760px){.certs-grid{grid-template-columns:repeat(3,1fr);}}
+  .cert-card{
+    border:1px solid var(--line); background:var(--card); padding:30px 24px; text-align:center;
+    display:flex; flex-direction:column; align-items:center; gap:14px;
+  }
+  .cert-card.optional{border-style:dashed;}
+  .mini-seal{
+    width:74px; height:74px; border-radius:50%; border:2px solid var(--gold); position:relative;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .mini-seal::before{content:""; position:absolute; inset:6px; border:1px solid var(--gold); border-radius:50%;}
+  .mini-seal span{font-family:'IBM Plex Mono',monospace; font-weight:600; color:var(--royal); font-size:0.72rem;}
+  .cert-card h3{font-size:1.05rem; font-weight:600;}
+  .cert-card p{color:var(--ink-soft); font-size:0.88rem; margin:0;}
+  .cert-card .fine{font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--ink-soft); opacity:0.75;}
+
+  .addon-box{
+    margin-top:30px; border:1px solid var(--gold); background:linear-gradient(90deg, rgba(227,185,61,0.1), transparent);
+    padding:26px 28px; display:grid; grid-template-columns:1fr; gap:18px;
+  }
+  @media(min-width:760px){.addon-box{grid-template-columns:1fr auto;}}
+  .addon-box h3{font-size:1.15rem; font-weight:600; margin-bottom:8px;}
+  .addon-box ul{margin:10px 0 0; padding-left:18px; color:var(--ink-soft); font-size:0.92rem;}
+  .addon-price{font-family:'IBM Plex Mono',monospace; font-size:1.6rem; color:var(--royal); align-self:center; text-align:right;}
+  .addon-price small{display:block; font-size:0.65rem; text-transform:uppercase; color:var(--ink-soft); font-family:'Inter',sans-serif;}
+
+  /* ---------- PRICING ---------- */
+  .pricing{padding:80px 0; background:var(--parchment-deep); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .price-grid{display:grid; grid-template-columns:1fr; gap:26px;}
+  @media(min-width:820px){.price-grid{grid-template-columns:1fr 1fr;}}
+  .price-card{
+    background:var(--card); border:1px solid var(--line); padding:36px 32px; position:relative;
+    display:flex; flex-direction:column;
+  }
+  .price-card.featured{border-color:var(--royal); box-shadow:var(--shadow);}
+  .price-flag{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:6px;}
+  .price-card h3{font-size:1.4rem; font-weight:600; margin-bottom:4px;}
+  .price-amount{font-family:'Fraunces',serif; font-size:2.6rem; color:var(--royal); font-weight:600; margin:16px 0 2px;}
+  .price-amount sup{font-size:1rem; top:-1em;}
+  .price-sub{font-size:0.86rem; color:var(--ink-soft);}
+  .price-modular{margin-top:6px; font-size:0.86rem; color:var(--ink-soft);}
+  .price-list{list-style:none; padding:0; margin:24px 0; display:flex; flex-direction:column; gap:10px;}
+  .price-list li{font-size:0.92rem; padding-left:22px; position:relative; color:var(--ink);}
+  .price-list li::before{content:"✓"; position:absolute; left:0; color:var(--sage); font-weight:700;}
+  .price-card .btn{margin-top:auto; justify-content:center;}
+  .savings{display:inline-block; margin-top:10px; font-size:0.78rem; color:var(--sage); font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- FAQ ---------- */
+  .faq{padding:80px 0;}
+  .faq-list{max-width:820px;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%; text-align:left; background:none; border:none; cursor:pointer;
+    padding:20px 0; font-family:'Fraunces',serif; font-size:1.08rem; font-weight:500; color:var(--ink);
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+  }
+  .faq-q .plus{font-family:'IBM Plex Mono',monospace; color:var(--gold); font-size:1.2rem; transition:transform .25s ease; flex-shrink:0;}
+  .faq-item.open .faq-q .plus{transform:rotate(45deg); color:var(--royal);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .3s ease;}
+  .faq-a-inner{padding:0 0 22px; color:var(--ink-soft); font-size:0.95rem; max-width:70ch;}
+
+  /* ---------- FINAL CTA ---------- */
+  .final{padding:88px 0; text-align:center;}
+  .final .seal{margin:0 auto 30px; width:130px;}
+  .final h2{font-size:clamp(1.9rem,4vw,2.7rem); font-weight:600; max-width:20ch; margin:0 auto;}
+  .final p{color:var(--ink-soft); max-width:48ch; margin:18px auto 32px;}
+  .final .btn{padding:15px 34px; font-size:0.95rem;}
+
+  footer{border-top:1px solid var(--line); padding:40px 0; background:var(--royal-deep); color:#D8C9E0;}
+  .foot-grid{display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between;}
+  .foot-brand{display:flex; align-items:center; gap:12px;}
+  .foot-brand img{width:34px; height:34px;}
+  .foot-brand span{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;}
+  footer .disclaimer{font-size:0.78rem; color:#B9A4C4; max-width:640px; line-height:1.6;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <img src="logo.png" alt="Instituto Educativo Freya">
+      <div class="brand-text">Instituto Educativo<strong>FREYA</strong></div>
+    </div>
+    <nav class="links">
+      <a href="#curriculum">Plan de estudios</a>
+      <a href="#certs">Certificación</a>
+      <a href="#pricing">Inversión</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <a href="https://wa.me/5491144925328?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20la%20Diplomatura%20en%20Nutrici%C3%B3n%20y%20Coach%20Nutricional" target="_blank" rel="noopener" class="btn btn-royal nav-cta">Empezar ahora</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Diplomatura a distancia · 110 hs cátedra · 2 meses</span>
+      <h1>Nutrición desde cero.<br><em>Del caos de internet al orden de un plan de estudios.</em></h1>
+      <p class="lead">Un video te dice que elimines los carbohidratos. Otro convierte el ayuno en religión. Guardar publicaciones no te está formando. Esta diplomatura te lleva de los fundamentos a la valoración, los nutrientes, los hábitos y el coaching nutricional, en el orden que corresponde.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/5491144925328?text=Hola%2C%20quiero%20empezar%20mi%20formaci%C3%B3n%20en%20la%20Diplomatura%20en%20Nutrici%C3%B3n%20y%20Coach%20Nutricional" target="_blank" rel="noopener" class="btn btn-royal">Quiero empezar mi formación</a>
+        <a href="#curriculum" class="btn btn-ghost">Ver el plan de estudios</a>
+      </div>
+      <div class="hero-meta">
+        <div><div class="num">110</div><div class="lbl">Horas cátedra</div></div>
+        <div><div class="num">2</div><div class="lbl">Meses de cursada</div></div>
+        <div><div class="num">100%</div><div class="lbl">A distancia</div></div>
+        <div><div class="num">0</div><div class="lbl">Conocimientos previos</div></div>
+      </div>
+    </div>
+    <div class="seal-stage">
+      <div class="seal">
+        <svg class="ring" viewBox="0 0 340 340">
+          <defs><path id="ringpath" d="M 170,170 m -145,0 a 145,145 0 1,1 290,0 a 145,145 0 1,1 -290,0"/></defs>
+          <text class="seal-ring-text"><textPath href="#ringpath" startOffset="0%">INSTITUTO EDUCATIVO FREYA · DIPLOMATURA · NUTRICIÓN Y COACHING · </textPath></text>
+        </svg>
+        <img src="logo.png" alt="Escudo Instituto Freya">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="wrap problem-grid">
+    <div>
+      <h2>Sabes que te interesa la nutrición.<br>El problema es que internet te enseñó 200 respuestas distintas.</h2>
+    </div>
+    <div>
+      <div class="voices">
+        <div class="voice">"Eliminá los carbohidratos y vas a ver resultados."</div>
+        <div class="voice">"El ayuno lo cambia todo."</div>
+        <div class="voice">"Este alimento soluciona lo que necesitás."</div>
+      </div>
+      <p class="problem-resolve">Y cuando intentás entender qué hay detrás de tanta información aparecen calorías, proteínas, micronutrientes, valoración, metabolismo, hábitos, etiquetas. <strong>Lo que necesitás es construir la base en el orden correcto:</strong> entender primero, evaluar después, aplicar finalmente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="curriculum" id="curriculum">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Lo que vas a construir</span>
+      <h2>Un recorrido, no una colección de datos sueltos.</h2>
+    </div>
+    <div class="path">
+      <div class="path-item">
+        <div class="path-num">01</div>
+        <div><h3>Fundamentos de nutrición</h3><p>Qué necesita el organismo y cómo empezar a separar los fundamentos del ruido, las modas y los consejos aislados. La nutrición deja de ser una lista infinita de reglas y empieza a tener estructura.</p></div>
+      </div>
+      <div class="path-item">
+        <div class="path-num">02</div>
+        <div><h3>Valoración nutricional paso a paso</h3><p>El proceso de valoración, las necesidades energéticas y el resto de los elementos contemplados en el programa. Dejás de mirar solo "qué come alguien" y empezás a entender qué información hay que analizar y por qué.</p></div>
+      </div>
+      <div class="path-item">
+        <div class="path-num">03</div>
+        <div><h3>Macronutrientes y micronutrientes</h3><p>Carbohidratos, proteínas, lípidos, vitaminas y minerales — no para recitarlos, sino para entender cómo encajan dentro de una alimentación saludable.</p></div>
+      </div>
+      <div class="path-item">
+        <div class="path-num">04</div>
+        <div><h3>Acompañamiento de hábitos alimentarios</h3><p>Cómo orientar a las personas en la organización de una alimentación equilibrada, establecer objetivos realistas y acompañar cambios de hábitos con herramientas de coaching nutricional.</p></div>
+      </div>
+      <div class="path-item">
+        <div class="path-num">05</div>
+        <div><h3>Herramientas de coaching nutricional</h3><p>Estrategias para acompañar cambios graduales, fomentar la cocina casera, interpretar etiquetas y monitorear resultados. Decirle a alguien qué debería comer es fácil; ayudarlo a sostenerlo es otra historia.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="who">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">¿Para quién es esto?</span>
+      <h2>Tres puntos de partida, un mismo recorrido.</h2>
+    </div>
+    <div class="who-grid">
+      <div class="who-card">
+        <span class="tag">Interés</span>
+        <h3>Te atrae la alimentación saludable</h3>
+        <p>Pero no querés seguir aprendiendo a los golpes, entre videos, publicaciones y opiniones contradictorias.</p>
+      </div>
+      <div class="who-card">
+        <span class="tag">Punto de partida</span>
+        <h3>Empezás desde cero</h3>
+        <p>No necesitás llegar dominando macronutrientes, valoración o coaching. El recorrido empieza por los fundamentos y avanza hacia los hábitos alimentarios saludables.</p>
+      </div>
+      <div class="who-card">
+        <span class="tag">Modalidad</span>
+        <h3>Necesitás flexibilidad</h3>
+        <p>La cursada es a distancia, se desarrolla durante 2 meses, con actividades de integración a medida que avanzás por las unidades.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="experience">
+  <div class="wrap">
+    <span class="eyebrow">Experiencia final integradora</span>
+    <h2>No termina con un examen. Termina viviendo el proceso.</h2>
+    <p class="lead">La formación combina nutrición, hábitos y herramientas de coaching, y cierra con una experiencia distinta: primero experimentás las herramientas desde el lugar del cliente, después las comprendés desde la mirada del coach.</p>
+    <div class="steps">
+      <div class="step-card">
+        <span class="eyebrow">Paso uno</span>
+        <h3>De cliente</h3>
+        <p>Una autoevaluación inicial: observás tus propios hábitos, identificás objetivos y experimentás las herramientas de coaching en primera persona.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card">
+        <span class="eyebrow">Paso dos</span>
+        <h3>A coach</h3>
+        <p>Un programa de coaching diseñado para vos, para comprender el proceso desde el rol de quien acompaña el cambio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="certs" id="certs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Certificación</span>
+      <h2>Lo que te llevás al aprobar.</h2>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="mini-seal"><span>IEF</span></div>
+        <h3>Certificado Institucional</h3>
+        <p>Certificado Institucional Digital emitido por el Instituto Educativo Freya, incluido en toda inscripción.</p>
+      </div>
+      <div class="cert-card">
+        <div class="mini-seal"><span>IPHM</span></div>
+        <h3>Certificación Internacional IPHM</h3>
+        <p>International Practitioners of Holistic Medicine. Incluida para estudiantes del exterior, junto con el certificado institucional.</p>
+      </div>
+      <div class="cert-card optional">
+        <div class="mini-seal"><span>OIEP</span></div>
+        <h3>Certificación OIEP <span style="font-weight:400;">(opcional)</span></h3>
+        <p>Organización Internacional para la Educación Permanente. Resolución IPJ Nº 427/C22. Valor a consultar.</p>
+      </div>
+    </div>
+
+    <div class="addon-box">
+      <div>
+        <h3>Certificación Nacional + acceso al Portal de Empleo</h3>
+        <p style="color:var(--ink-soft); font-size:0.92rem; margin:0;">Al aprobar la diplomatura podés sumar la certificación de la Cámara Argentina para la Formación Profesional y Capacitación Laboral, con Resolución IGJ Nº 2517/17.</p>
+        <ul>
+          <li>Certificación Nacional</li>
+          <li>Resolución IGJ Nº 2517/17</li>
+          <li>Acceso al Portal de Empleo para acercar tu perfil al mercado laboral</li>
+        </ul>
+      </div>
+      <div class="addon-price">$36.000<small>Valor adicional</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Inversión en tu formación</span>
+      <h2>Elegí cómo querés empezar.</h2>
+    </div>
+    <div class="price-grid">
+      <div class="price-card featured">
+        <span class="price-flag">Precio promocional · Argentina</span>
+        <h3>Curso completo</h3>
+        <div class="price-amount">$79.000</div>
+        <div class="price-sub">Pagando la formación completa</div>
+        <div class="savings">Ahorrás $9.000 frente al pago modular</div>
+        <div class="price-modular">También podés cursar de forma modular: 2 módulos de $44.000 cada uno.</div>
+        <ul class="price-list">
+          <li>Formación completa — 110 hs cátedra</li>
+          <li>Material de estudio</li>
+          <li>Actividades interactivas de integración</li>
+          <li>Experiencia Final Integradora: de cliente a coach</li>
+          <li>Credencial</li>
+          <li>Certificado Institucional Digital al aprobar</li>
+        </ul>
+        <a href="https://wa.me/5491144925328?text=Hola%2C%20quiero%20inscribirme%20al%20curso%20completo%20de%20%2479.000%20de%20la%20Diplomatura%20en%20Nutrici%C3%B3n%20y%20Coach%20Nutricional" target="_blank" rel="noopener" class="btn btn-royal">Quiero empezar por $79.000</a>
+        <a href="mailto:institutoeducativo.freya@gmail.com?subject=Inscripci%C3%B3n%20Diplomatura%20en%20Nutrici%C3%B3n%20y%20Coach%20Nutricional&body=Hola%2C%20quiero%20inscribirme%20al%20curso%20completo%20de%20%2479.000." style="display:block; text-align:center; font-size:0.82rem; color:var(--ink-soft); margin-top:12px; text-decoration:underline;">o inscribite por mail</a>
+      </div>
+      <div class="price-card">
+        <span class="price-flag">Estudiantes del exterior</span>
+        <h3>Formación completa + doble certificación</h3>
+        <div class="price-amount">US$85</div>
+        <div class="price-sub">Formación completa, doble certificación incluida</div>
+        <div class="savings">Ahorrás US$5 frente al pago modular</div>
+        <div class="price-modular">También podés avanzar por módulos: 2 módulos de US$45 cada uno.</div>
+        <ul class="price-list">
+          <li>Inscripción y formación completa — 110 hs cátedra</li>
+          <li>Material de estudio</li>
+          <li>Actividades interactivas de integración</li>
+          <li>Experiencia Final Integradora: de cliente a coach</li>
+          <li>Credencial</li>
+          <li>Certificado Institucional Digital + Certificación Internacional IPHM</li>
+        </ul>
+        <a href="https://wa.me/5491144925328?text=Hola%2C%20quiero%20inscribirme%20al%20curso%20completo%20de%20US%2485%20de%20la%20Diplomatura%20en%20Nutrici%C3%B3n%20y%20Coach%20Nutricional" target="_blank" rel="noopener" class="btn btn-royal">Quiero empezar por US$85</a>
+        <a href="mailto:institutoeducativo.freya@gmail.com?subject=Inscripci%C3%B3n%20Diplomatura%20en%20Nutrici%C3%B3n%20y%20Coach%20Nutricional&body=Hola%2C%20quiero%20inscribirme%20al%20curso%20completo%20de%20US%2485." style="display:block; text-align:center; font-size:0.82rem; color:var(--ink-soft); margin-top:12px; text-decoration:underline;">o inscribite por mail</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Antes de empezar.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">¿Necesito conocimientos previos?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">No. El recorrido comienza por los fundamentos de nutrición saludable y avanza hacia valoración, nutrientes, hábitos alimentarios saludables y coaching nutricional.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Es presencial?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">No. La modalidad de la diplomatura es a distancia.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Cuánto dura?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">2 meses, con una carga total de 110 horas cátedra.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Es solamente teoría?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">No. A lo largo de la formación hay actividades interactivas de integración para llevar los conceptos a la práctica, y el cierre es la Experiencia Final Integradora: comienza con una autoevaluación y culmina en un programa de coaching pensado para vos. Primero vivís el proceso desde el lugar del cliente, después cambiás de perspectiva para comprenderlo desde el rol del coach.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Qué certificación recibo?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">El costo informado incluye el Certificado Institucional Digital y la credencial. El programa también contempla opciones adicionales de aval nacional e internacional, sujetas a consulta y a la promoción vigente.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Esto me convierte en nutricionista?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">No. La diplomatura ofrece formación y certificación en los contenidos indicados, de acompañamiento en nutrición saludable. No sustituye un título universitario de Licenciado/a en Nutrición.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="seal" style="margin:0 auto 30px;">
+      <img src="logo.png" alt="Escudo Instituto Freya" style="width:56%; height:56%;">
+    </div>
+    <h2>Deja de consumir información sobre nutrición.<br>Empieza a entenderla.</h2>
+    <p>110 horas cátedra, 2 meses, a distancia — desde los fundamentos hasta el coaching nutricional.</p>
+    <a href="https://wa.me/5491144925328?text=Hola%2C%20quiero%20empezar%20Nutrici%C3%B3n%20Desde%20Cero%2C%20la%20Diplomatura%20en%20Nutrici%C3%B3n%20y%20Coach%20Nutricional" target="_blank" rel="noopener" class="btn btn-royal">Quiero empezar Nutrición Desde Cero</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="logo.png" alt="Instituto Educativo Freya">
+      <span>Instituto Educativo Freya</span>
+    </div>
+    <p class="disclaimer">Diplomatura en Nutrición y Coach Nutricional. Formación de acompañamiento en alimentación saludable; no sustituye un título universitario de Licenciado/a en Nutrición.</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o=>{
+        if(o!==item){o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight=null;}
+      });
+      if(isOpen){
+        item.classList.remove('open');
+        a.style.maxHeight = null;
+      } else {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
+
